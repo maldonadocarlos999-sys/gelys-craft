@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gelys Craft | Invitations, Stickers & Custom Boxes</title>
+  <meta name="description" content="Gelys Craft creates elegant custom invitations, stickers, and personalized party boxes. Pickup in El Paso, TX & Ciudad Juárez, MX. Shipping available." />
+  <style>
+    :root{
+      --bg:#0c0b10;
+      --surface:#141225;
+      --surface2:#0f0e1b;
+      --border:#2d2a45;
+      --text:#f5f3ff;
+      --muted:#bdb8d9;
+      --accent:#b58cff;
+      --accent2:#ff7bbd;
+      --gold:#d9b25f;
+      --radius:18px;
+      --shadow:0 12px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 20% -10%, rgba(181,140,255,.25), transparent 60%),
+        radial-gradient(700px 420px at 90% 10%, rgba(255,123,189,.18), transparent 55%),
+        linear-gradient(180deg, #0a0912, #0c0b10 40%, #0b0a12);
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1120px;margin:0 auto;padding:22px}
+    .topbar{
+      position:sticky;top:0;z-index:10;
+      background:rgba(12,11,16,.72);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid rgba(45,42,69,.5);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.2px}
+    .brand-badge{
+      width:34px;height:34px;border-radius:12px;
+      background: linear-gradient(135deg, rgba(181,140,255,.9), rgba(255,123,189,.85));
+      box-shadow: var(--shadow);
+      border:1px solid rgba(255,255,255,.15);
+    }
+    .links{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+    .links a:hover{color:var(--text)}
+    .controls{display:flex;align-items:center;gap:10px}
+    .pill{
+      border:1px solid rgba(45,42,69,.8);
+      background:rgba(20,18,37,.6);
+      padding:8px 10px;border-radius:999px;
+      color:var(--muted);font-size:13px;
+      display:flex;gap:8px;align-items:center;
+    }
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:12px 14px;border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      font-weight:800;
+      cursor:pointer;
+      transition:.15s ease;
+      user-select:none;
+    }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(181,140,255,.95), rgba(255,123,189,.9));
+      box-shadow: var(--shadow);
+      border-color: rgba(255,255,255,.15);
+    }
+    .btn.secondary{
+      background: rgba(20,18,37,.5);
+      border-color: rgba(45,42,69,.9);
+      color: var(--text);
+    }
+    .btn:hover{transform: translateY(-1px)}
+    .hero{
+      padding:34px 0 10px;
+      display:grid;grid-template-columns: 1.15fr .85fr;
+      gap:18px;align-items:stretch;
+    }
+    .card{
+      background: rgba(20,18,37,.72);
+      border:1px solid rgba(45,42,69,.9);
+      border-radius: var(--radius);
+      padding:18px;
+      box-shadow: var(--shadow);
+    }
+    .hero h1{margin:0 0 10px;font-size:44px;line-height:1.05}
+    .hero p{margin:0 0 14px;color:var(--muted);line-height:1.55}
+    .tagrow{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0 18px}
+    .tag{
+      padding:8px 10px;border-radius:999px;
+      border:1px solid rgba(45,42,69,.85);
+      background: rgba(15,14,27,.55);
+      color: var(--muted);
+      font-size:13px;
+    }
+    .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+    .kicker{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;color:var(--muted);font-size:14px}
+    .kicker b{color:var(--text)}
+    .section{padding:26px 0}
+    h2{margin:0 0 12px;font-size:26px}
+    .sub{margin:0 0 16px;color:var(--muted);line-height:1.6}
+    .grid{display:grid;gap:14px}
+    .cols3{grid-template-columns: repeat(3, 1fr)}
+    .cols2{grid-template-columns: repeat(2, 1fr)}
+    .item h3{margin:0 0 8px}
+    .item p{margin:0;color:var(--muted);line-height:1.55}
+    .price{
+      display:flex;justify-content:space-between;align-items:center;
+      padding-top:12px;margin-top:12px;border-top:1px solid rgba(45,42,69,.65);
+      color:var(--muted);font-size:14px
+    }
+    .price b{color:var(--text)}
+    .mini-btn{
+      padding:10px 12px;border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(15,14,27,.55);
+      font-weight:800;
+    }
+    .mini-btn:hover{transform: translateY(-1px)}
+    .gallery{display:grid;grid-template-columns: repeat(3,1fr);gap:12px}
+    .ph{
+      aspect-ratio: 4/3;
+      border-radius: 16px;
+      border:1px dashed rgba(189,184,217,.35);
+      background:
+        radial-gradient(600px 300px at 25% 10%, rgba(181,140,255,.18), transparent 60%),
+        radial-gradient(480px 260px at 70% 20%, rgba(255,123,189,.12), transparent 60%),
+        rgba(15,14,27,.55);
+      display:flex;align-items:center;justify-content:center;
+      color: rgba(189,184,217,.7);
+      font-weight:700;text-align:center;padding:10px;
+    }
+    label{display:block;margin:10px 0 6px;color:var(--muted);font-size:13px}
+    input, select, textarea{
+      width:100%;
+      background: rgba(15,14,27,.65);
+      border:1px solid rgba(45,42,69,.9);
+      border-radius: 14px;
+      color: var(--text);
+      padding:12px;
+      outline:none;
+    }
+    textarea{min-height:110px;resize:vertical}
+    .footer{
+      margin-top:18px;padding:18px 0 26px;
+      border-top:1px solid rgba(45,42,69,.6);
+      color:var(--muted);
+      display:flex;flex-wrap:wrap;gap:10px;
+      justify-content:space-between;font-size:14px;
+    }
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 10px;border-radius:999px;
+      border:1px solid rgba(45,42,69,.8);
+      background: rgba(15,14,27,.45);
+      color: var(--muted);font-size:13px;
+    }
+    .gold{color:var(--gold)}
+    @media (max-width: 940px){
+      .hero{grid-template-columns:1fr}
+      .cols3{grid-template-columns:1fr}
+      .cols2{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr 1fr}
+      .hero h1{font-size:38px}
+    }
+    @media (max-width: 560px){
+      .gallery{grid-template-columns:1fr}
+      .links{display:none}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <div class="nav">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true"></div>
+          <div>
+            <div style="font-size:16px">Gelys Craft</div>
+            <div style="font-size:12px;color:var(--muted)" data-i18n="nav.subtitle">Invitations • Stickers • Custom Boxes</div>
+          </div>
+        </div>
+
+        <div class="links">
+          <a href="#services" data-i18n="nav.services">Services</a>
+          <a href="#shop" data-i18n="nav.shop">Shop</a>
+          <a href="#custom" data-i18n="nav.custom">Custom Orders</a>
+          <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
+          <a href="#contact" data-i18n="nav.contact">Contact</a>
+        </div>
+
+        <div class="controls">
+          <div class="pill" title="Service area">
+            <span class="gold">✦</span>
+            <span data-i18n="nav.area">El Paso, TX • Cd. Juárez, MX</span>
+          </div>
+          <button class="btn secondary" id="langBtn" type="button">ES</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="card">
+        <h1 data-i18n="hero.title">Elegant custom invitations, stickers & party boxes.</h1>
+        <p data-i18n="hero.body">
+          Made-to-match details for weddings and celebrations. Pickup in El Paso, Texas & Ciudad Juárez, México — shipping available.
+        </p>
+
+        <div class="tagrow">
+          <span class="tag" data-i18n="hero.tag1">Wedding Invitations</span>
+          <span class="tag" data-i18n="hero.tag2">Birthday Stickers</span>
+          <span class="tag" data-i18n="hero.tag3">Personalized Boxes</span>
+          <span class="tag" data-i18n="hero.tag4">Pickup + Shipping</span>
+        </div>
+
+        <div class="cta">
+          <a class="btn primary" href="#shop" data-i18n="hero.cta1">Shop Now</a>
+          <a class="btn secondary" href="#custom" data-i18n="hero.cta2">Request a Custom Order</a>
+        </div>
+
+        <div class="kicker">
+          <span class="badge"><span class="gold">✦</span> <span data-i18n="hero.k1">Typical turnaround:</span> <b>[3–7 days]</b></span>
+          <span class="badge"><span class="gold">✦</span> <span data-i18n="hero.k2">Rush available</span></span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-top:0" data-i18n="how.title">How it works</h2>
+        <div class="grid">
+          <div class="badge"><span class="gold">1</span> <span data-i18n="how.s1">Tell me your event details + what you need.</span></div>
+          <div class="badge"><span class="gold">2</span> <span data-i18n="how.s2">I send a quote + design preview.</span></div>
+          <div class="badge"><span class="gold">3</span> <span data-i18n="how.s3">You approve, then I create everything.</span></div>
+          <div class="badge"><span class="gold">4</span> <span data-i18n="how.s4">Pickup or shipping — ready for your event.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="section">
+      <h2 data-i18n="services.title">Services</h2>
+      <p class="sub" data-i18n="services.sub">Elegant, personalized designs that match your theme, colors, and event style.</p>
+
+      <div class="grid cols3">
+        <div class="card item">
+          <h3 data-i18n="services.c1t">Wedding Invitations</h3>
+          <p data-i18n="services.c1b">Invitation suites, RSVP cards, details cards, envelopes, seals, and finishing touches.</p>
+        </div>
+        <div class="card item">
+          <h3 data-i18n="services.c2t">Stickers & Labels</h3>
+          <p data-i18n="services.c2b">Birthday stickers, favor labels, bottle labels, thank-you labels, and custom themes.</p>
+        </div>
+        <div class="card item">
+          <h3 data-i18n="services.c3t">Personalized Boxes</h3>
+          <p data-i18n="services.c3b">Treat boxes, favor boxes, party packs — coordinated to your theme and colors.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section id="shop" class="section">
+      <h2 data-i18n="shop.title">Shop</h2>
+      <p class="sub" data-i18n="shop.sub">
+        Ready-to-buy items with checkout. Replace the “Buy” links with your Shopify product links when you’re ready.
+      </p>
+
+      <div class="grid cols3">
+        <div class="card item">
+          <h3 data-i18n="shop.p1t">Sticker Packs</h3>
+          <p data-i18n="shop.p1b">Perfect for birthdays and party favors. Choose theme + quantity.</p>
+          <div class="price">
+            <span><span data-i18n="shop.start">Starting at</span> <b>$10</b></span>
+            <!-- TODO: Paste Shopify product/collection link -->
+            <a class="mini-btn" href="#" data-i18n="shop.buy">Buy</a>
+          </div>
+        </div>
+
+        <div class="card item">
+          <h3 data-i18n="shop.p2t">Custom Boxes (Sets)</h3>
+          <p data-i18n="shop.p2b">Personalized boxes for treats and party favors. Choose set size.</p>
+          <div class="price">
+            <span><span data-i18n="shop.start">Starting at</span> <b>$15</b></span>
+            <!-- TODO: Paste Shopify product/collection link -->
+            <a class="mini-btn" href="#" data-i18n="shop.buy">Buy</a>
+          </div>
+        </div>
+
+        <div class="card item">
+          <h3 data-i18n="shop.p3t">Invitations (Digital or Print)</h3>
+          <p data-i18n="shop.p3b">Simple invitation options starting price. Custom upgrades available.</p>
+          <div class="price">
+            <span><span data-i18n="shop.start">Starting at</span> <b>$5</b></span>
+            <!-- TODO: Paste Shopify product/collection link -->
+            <a class="mini-btn" href="#" data-i18n="shop.buy">Buy</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOM ORDER -->
+    <section id="custom" class="section">
+      <h2 data-i18n="custom.title">Request a Custom Order</h2>
+      <p class="sub" data-i18n="custom.sub">
+        This form sends an email to Gelys Craft with everything needed for a fast quote.
+      </p>
+
+      <div class="card">
+        <form id="customForm">
+          <div class="grid cols2">
+            <div>
+              <label data-i18n="form.name">Your name</label>
+              <input id="name" placeholder="Name" required />
+            </div>
+            <div>
+              <label data-i18n="form.email">Your email</label>
+              <input id="email" type="email" placeholder="you@email.com" required />
+            </div>
+          </div>
+
+          <div class="grid cols2">
+            <div>
+              <label data-i18n="form.eventType">Event type</label>
+              <select id="eventType">
+                <option>Wedding</option>
+                <option>Birthday</option>
+                <option>Baby Shower</option>
+                <option>Quinceañera</option>
+                <option>Graduation</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label data-i18n="form.date">Event date</label>
+              <input id="eventDate" type="date" />
+            </div>
+          </div>
+
+          <div class="grid cols2">
+            <div>
+              <label data-i18n="form.need">What do you need?</label>
+              <select id="need">
+                <option>Invitations</option>
+                <option>Stickers / Labels</option>
+                <option>Custom Boxes</option>
+                <option>Full Party Set</option>
+              </select>
+            </div>
+            <div>
+              <label data-i18n="form.qty">Quantity</label>
+              <input id="qty" placeholder="Example: 30 invitations, 50 stickers..." />
+            </div>
+          </div>
+
+          <div class="grid cols2">
+            <div>
+              <label data-i18n="form.delivery">Pickup or shipping?</label>
+              <select id="delivery">
+                <option>Pickup (El Paso / Cd. Juárez)</option>
+                <option>Shipping (US / México)</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+            <div>
+              <label data-i18n="form.zip">Shipping ZIP / Postal Code</label>
+              <input id="zip" placeholder="ZIP / C.P." />
+            </div>
+          </div>
+
+          <label data-i18n="form.details">Theme, colors, wording, and details</label>
+          <textarea id="details" placeholder="Example: blush + gold, floral theme, name & age, wording, sizes..."></textarea>
+
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+            <button class="btn primary" type="submit" data-i18n="form.send">Send Request</button>
+            <a class="btn secondary" href="mailto:gelyhernandezm93@outlook.com" data-i18n="form.emailMe">Email me directly</a>
+          </div>
+
+          <p class="sub" style="margin-top:12px">
+            <span class="gold">✦</span>
+            <span data-i18n="custom.note">After you send, I’ll reply with a quote and a design preview.</span>
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="section">
+      <h2 data-i18n="gallery.title">Gallery</h2>
+      <p class="sub" data-i18n="gallery.sub">Replace these placeholders with your photos (best sellers first).</p>
+
+      <div class="gallery">
+        <div class="ph" data-i18n="gallery.p1">Wedding Invitations</div>
+        <div class="ph" data-i18n="gallery.p2">Birthday Stickers</div>
+        <div class="ph" data-i18n="gallery.p3">Personalized Boxes</div>
+        <div class="ph" data-i18n="gallery.p4">Baby Shower Sets</div>
+        <div class="ph" data-i18n="gallery.p5">Quinceañera Themes</div>
+        <div class="ph" data-i18n="gallery.p6">Labels & Details</div>
+      </div>
+    </section>
+
+    <!-- PICKUP / SHIPPING -->
+    <section class="section">
+      <h2 data-i18n="ship.title">Pickup & Shipping</h2>
+      <div class="grid cols2">
+        <div class="card">
+          <h3 style="margin:0 0 8px" data-i18n="ship.pickupTitle">Pickup available</h3>
+          <p class="sub" style="margin:0" data-i18n="ship.pickupBody">
+            El Paso, Texas • Ciudad Juárez, México
+          </p>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 8px" data-i18n="ship.shipTitle">Shipping available</h3>
+          <p class="sub" style="margin:0" data-i18n="ship.shipBody">
+            United States & México (rates based on size/weight and destination)
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <h2 data-i18n="contact.title">Contact</h2>
+      <div class="grid cols2">
+        <div class="card">
+          <div class="badge"><span class="gold">✦</span> <b>Email:</b>&nbsp;<a href="mailto:gelyhernandezm93@outlook.com">gelyhernandezm93@outlook.com</a></div>
+          <div style="height:10px"></div>
+          <div class="badge"><span class="gold">✦</span> <b>Instagram:</b>&nbsp;<a href="https://instagram.com/gely.craft" target="_blank" rel="noreferrer">@gely.craft</a></div>
+        </div>
+        <div class="card">
+          <p class="sub" style="margin:0" data-i18n="contact.note">
+            Send your event date, theme, and quantity — I’ll respond with pricing and a design preview.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      <div>© <span id="year"></span> <b>Gelys Craft</b>. <span data-i18n="footer.rights">All rights reserved.</span></div>
+      <div><span class="gold">✦</span> <span data-i18n="footer.line">Elegant details for weddings & celebrations.</span></div>
+    </div>
+
+  </div>
+
+  <script>
+    const BUSINESS_EMAIL = "gelyhernandezm93@outlook.com";
+
+    const i18n = {
+      en: {
+        "nav.subtitle":"Invitations • Stickers • Custom Boxes",
+        "nav.services":"Services","nav.shop":"Shop","nav.custom":"Custom Orders","nav.gallery":"Gallery","nav.contact":"Contact",
+        "nav.area":"El Paso, TX • Cd. Juárez, MX",
+
+        "hero.title":"Elegant custom invitations, stickers & party boxes.",
+        "hero.body":"Made-to-match details for weddings and celebrations. Pickup in El Paso, Texas & Ciudad Juárez, México — shipping available.",
+        "hero.tag1":"Wedding Invitations","hero.tag2":"Birthday Stickers","hero.tag3":"Personalized Boxes","hero.tag4":"Pickup + Shipping",
+        "hero.cta1":"Shop Now","hero.cta2":"Request a Custom Order",
+        "hero.k1":"Typical turnaround:","hero.k2":"Rush available",
+
+        "how.title":"How it works",
+        "how.s1":"Tell me your event details + what you need.",
+        "how.s2":"I send a quote + design preview.",
+        "how.s3":"You approve, then I create everything.",
+        "how.s4":"Pickup or shipping — ready for your event.",
+
+        "services.title":"Services",
+        "services.sub":"Elegant, personalized designs that match your theme, colors, and event style.",
+        "services.c1t":"Wedding Invitations","services.c1b":"Invitation suites, RSVP cards, details cards, envelopes, seals, and finishing touches.",
+        "services.c2t":"Stickers & Labels","services.c2b":"Birthday stickers, favor labels, bottle labels, thank-you labels, and custom themes.",
+        "services.c3t":"Personalized Boxes","services.c3b":"Treat boxes, favor boxes, party packs — coordinated to your theme and colors.",
+
+        "shop.title":"Shop",
+        "shop.sub":"Ready-to-buy items with checkout. Replace the “Buy” links with your Shopify product links when you’re ready.",
+        "shop.p1t":"Sticker Packs","shop.p1b":"Perfect for birthdays and party favors. Choose theme + quantity.",
+        "shop.p2t":"Custom Boxes (Sets)","shop.p2b":"Personalized boxes for treats and party favors. Choose set size.",
+        "shop.p3t":"Invitations (Digital or Print)","shop.p3b":"Simple invitation options starting price. Custom upgrades available.",
+        "shop.start":"Starting at","shop.buy":"Buy",
+
+        "custom.title":"Request a Custom Order",
+        "custom.sub":"This form sends an email to Gelys Craft with everything needed for a fast quote.",
+        "custom.note":"After you send, I’ll reply with a quote and a design preview.",
+
+        "form.name":"Your name","form.email":"Your email","form.eventType":"Event type","form.date":"Event date",
+        "form.need":"What do you need?","form.qty":"Quantity","form.delivery":"Pickup or shipping?","form.zip":"Shipping ZIP / Postal Code",
+        "form.details":"Theme, colors, wording, and details",
+        "form.send":"Send Request","form.emailMe":"Email me directly",
+
+        "gallery.title":"Gallery","gallery.sub":"Replace these placeholders with your photos (best sellers first).",
+        "gallery.p1":"Wedding Invitations","gallery.p2":"Birthday Stickers","gallery.p3":"Personalized Boxes",
+        "gallery.p4":"Baby Shower Sets","gallery.p5":"Quinceañera Themes","gallery.p6":"Labels & Details",
+
+        "ship.title":"Pickup & Shipping",
+        "ship.pickupTitle":"Pickup available","ship.pickupBody":"El Paso, Texas • Ciudad Juárez, México",
+        "ship.shipTitle":"Shipping available","ship.shipBody":"United States & México (rates based on size/weight and destination)",
+
+        "contact.title":"Contact",
+        "contact.note":"Send your event date, theme, and quantity — I’ll respond with pricing and a design preview.",
+
+        "footer.rights":"All rights reserved.",
+        "footer.line":"Elegant details for weddings & celebrations."
+      },
+      es: {
+        "nav.subtitle":"Invitaciones • Stickers • Cajas Personalizadas",
+        "nav.services":"Servicios","nav.shop":"Tienda","nav.custom":"Pedidos Personalizados","nav.gallery":"Galería","nav.contact":"Contacto",
+        "nav.area":"El Paso, TX • Cd. Juárez, MX",
+
+        "hero.title":"Invitaciones, stickers y cajas elegantes para todo evento.",
+        "hero.body":"Detalles personalizados para bodas y celebraciones. Recoge en El Paso, Texas y Ciudad Juárez, México — envío disponible.",
+        "hero.tag1":"Invitaciones de Boda","hero.tag2":"Stickers de Cumpleaños","hero.tag3":"Cajas Personalizadas","hero.tag4":"Recoger + Envío",
+        "hero.cta1":"Comprar","hero.cta2":"Pedir Personalizado",
+        "hero.k1":"Tiempo típico:","hero.k2":"Urgente disponible",
+
+        "how.title":"Cómo funciona",
+        "how.s1":"Envíame los detalles del evento + lo que necesitas.",
+        "how.s2":"Te envío cotización + vista previa del diseño.",
+        "how.s3":"Apruebas y comienzo a crear.",
+        "how.s4":"Recogida o envío — listo para tu evento.",
+
+        "services.title":"Servicios",
+        "services.sub":"Diseños elegantes y personalizados que combinan con tu tema, colores y estilo.",
+        "services.c1t":"Invitaciones de Boda","services.c1b":"Paquetes de invitación, RSVP, tarjeta de detalles, sobres, sellos y acabados.",
+        "services.c2t":"Stickers y Etiquetas","services.c2b":"Stickers de cumpleaños, etiquetas para recuerdos, botellas, agradecimientos y temas.",
+        "services.c3t":"Cajas Personalizadas","services.c3b":"Cajas para dulces, recuerdos y paquetes — coordinadas con tu tema y colores.",
+
+        "shop.title":"Tienda",
+        "shop.sub":"Productos listos para comprar. Cambia los links de “Comprar” por tus links de Shopify.",
+        "shop.p1t":"Paquetes de Stickers","shop.p1b":"Ideal para cumpleaños y recuerdos. Elige tema + cantidad.",
+        "shop.p2t":"Cajas Personalizadas (Sets)","shop.p2b":"Cajas para dulces y recuerdos. Elige el tamaño del set.",
+        "shop.p3t":"Invitaciones (Digital o Impresa)","shop.p3b":"Opciones simples desde el precio inicial. Mejoras personalizadas disponibles.",
+        "shop.start":"Desde","shop.buy":"Comprar",
+
+        "custom.title":"Pedidos Personalizados",
+        "custom.sub":"Este formulario envía un correo a Gelys Craft con todo lo necesario para cotizar rápido.",
+        "custom.note":"Después de enviar, te respondo con cotización y vista previa del diseño.",
+
+        "form.name":"Tu nombre","form.email":"Tu correo","form.eventType":"Tipo de evento","form.date":"Fecha del evento",
+        "form.need":"¿Qué necesitas?","form.qty":"Cantidad","form.delivery":"¿Recoger o envío?","form.zip":"Código Postal (C.P.)",
+        "form.details":"Tema, colores, texto y detalles",
+        "form.send":"Enviar Solicitud","form.emailMe":"Enviarme correo",
+
+        "gallery.title":"Galería","gallery.sub":"Reemplaza estos espacios con tus fotos (primero los más vendidos).",
+        "gallery.p1":"Invitaciones de Boda","gallery.p2":"Stickers de Cumpleaños","gallery.p3":"Cajas Personalizadas",
+        "gallery.p4":"Sets Baby Shower","gallery.p5":"Temas Quinceañera","gallery.p6":"Etiquetas y Detalles",
+
+        "ship.title":"Recoger y Envío",
+        "ship.pickupTitle":"Recoger disponible","ship.pickupBody":"El Paso, Texas • Ciudad Juárez, México",
+        "ship.shipTitle":"Envío disponible","ship.shipBody":"Estados Unidos y México (costo según tamaño/peso y destino)",
+
+        "contact.title":"Contacto",
+        "contact.note":"Envíame fecha del evento, tema y cantidad — te respondo con precio y vista previa del diseño.",
+
+        "footer.rights":"Todos los derechos reservados.",
+        "footer.line":"Detalles elegantes para bodas y celebraciones."
+      }
+    };
+
+    let lang = "en";
+    function applyLang() {
+      document.documentElement.lang = lang;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (i18n[lang][key]) el.textContent = i18n[lang][key];
+      });
+      document.getElementById("langBtn").textContent = (lang === "en") ? "ES" : "EN";
+    }
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = (lang === "en") ? "es" : "en";
+      applyLang();
+    });
+
+    document.getElementById("customForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const eventType = document.getElementById("eventType").value;
+      const eventDate = document.getElementById("eventDate").value;
+      const need = document.getElementById("need").value;
+      const qty = document.getElementById("qty").value.trim();
+      const delivery = document.getElementById("delivery").value;
+      const zip = document.getElementById("zip").value.trim();
+      const details = document.getElementById("details").value.trim();
+
+      const subject = (lang === "en")
+        ? `Custom Order Request - ${eventType}`
+        : `Solicitud de Pedido Personalizado - ${eventType}`;
+
+      const bodyLines = [
+        `Name / Nombre: ${name}`,
+        `Email: ${email}`,
+        `Event Type / Tipo de evento: ${eventType}`,
+        `Event Date / Fecha: ${eventDate || "N/A"}`,
+        `Need / Necesito: ${need}`,
+        `Quantity / Cantidad: ${qty || "N/A"}`,
+        `Delivery / Entrega: ${delivery}`,
+        `ZIP/C.P.: ${zip || "N/A"}`,
+        ``,
+        `Details / Detalles:`,
+        details || "N/A"
+      ];
+
+      const mailto = `mailto:${BUSINESS_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join("\n"))}`;
+      window.location.href = mailto;
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    applyLang();
+  </script>
+</body>
+</html>
